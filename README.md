@@ -22,7 +22,7 @@ cd day-3-conditional-and-looping
 
 # 2. (Opsional tapi disarankan) buat virtual environment
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+source .venv/bin/activate        # Windows: source .venv\Scripts\activate
 
 # 3. Install pytest untuk cek jawabanmu
 pip install -r requirements.txt
