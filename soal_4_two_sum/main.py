@@ -11,14 +11,50 @@ Jalankan test untuk mengecek jawabanmu:
     python -m pytest tests/test_soal_4_collection_data_types.py -v
 """
 
-
+# define function
 def two_sum(nums, target):
     """Soal 4A (list)
 
     Kembalikan list berisi dua INDEKS, [i, j], dari dua angka di `nums`
     yang jika dijumlahkan hasilnya sama dengan `target`.
     """
-    pass
+
+    output = list()
+
+    for index_num, num in enumerate(nums):
+        new_nums = nums.copy()
+        new_nums.remove(num)
+
+        for index_new_num, new_num in enumerate(new_nums):
+            if num + new_num == target:
+                output.append(index_num)
+                output.append(index_new_num)
+
+    return list(set(output))
+
+# declare init variables
+nums: list = [2, 7, 11, 15]
+target: int = 9
+
+# call function two_sums
+print(two_sum(nums, target))
+
+
+### cara kedua untuk nomor 4A
+nums: list = [3, 3]
+target: int = 6
+seen: dict = {}
+index: int = 0
+
+while index < len(nums):
+  num = nums[index]
+
+  if (target - num) in seen:
+    print([seen[target - num], index])
+    break
+  else:
+    seen[num] = index
+    index += 1
 
 
 def contains_duplicate(nums):
